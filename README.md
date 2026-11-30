@@ -8,6 +8,17 @@ Cloud Based Storage is a cloud-based file storage application built with Spring 
 [![MySQL](https://img.shields.io/badge/MySQL-8-blue.svg)](https://www.mysql.com/)
 [![AWS S3](https://img.shields.io/badge/AWS-S3-orange.svg)](https://aws.amazon.com/s3/)
 
+## Live demo
+
+[https://urge-pizza-expired-permalink.trycloudflare.com/](https://urge-pizza-expired-permalink.trycloudflare.com/)
+
+| Account | Username | Password |
+| --- | --- | --- |
+| Demo | `demo` | `demo123` |
+| Admin | `admin` | `admin123` |
+
+The link is temporary and works while the host is online.
+
 ## Run locally with one command
 
 On **Linux x86_64 or Ubuntu/WSL2**, clone and start:
