@@ -10,7 +10,7 @@ Cloud Based Storage is a cloud-based file storage application built with Spring 
 
 ## Live demo
 
-[https://patches-delaware-legacy-echo.trycloudflare.com/](https://patches-delaware-legacy-echo.trycloudflare.com/)
+[https://interaction-races-safer-ave.trycloudflare.com/](https://interaction-races-safer-ave.trycloudflare.com/)
 
 | Account | Username | Password |
 | --- | --- | --- |
