@@ -10,14 +10,14 @@ Cloud Based Storage is a cloud-based file storage application built with Spring 
 
 ## Live demo
 
-[https://interaction-races-safer-ave.trycloudflare.com/](https://interaction-races-safer-ave.trycloudflare.com/)
+[https://fedora.tailc202f5.ts.net/](https://fedora.tailc202f5.ts.net/)
 
 | Account | Username | Password |
 | --- | --- | --- |
 | Demo | `demo` | `demo123` |
 | Admin | `admin` | `admin123` |
 
-The link is temporary and works while the host is online.
+The demo is available while the host machine is online.
 
 ## Run locally with one command
 
