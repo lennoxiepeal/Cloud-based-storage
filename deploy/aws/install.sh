@@ -20,10 +20,8 @@ umask 077
 work_dir="$(mktemp -d)"
 trap 'rm -rf -- "$work_dir"' EXIT
 aws s3 cp "$release_uri/app.jar" "$work_dir/app.jar" --region "$region" --only-show-errors
-if [[ ! -f /etc/cloud-storage.env ]]; then
-  aws s3 cp "$release_uri/app.env" "$work_dir/app.env" --region "$region" --only-show-errors
-  install -m 0600 "$work_dir/app.env" /etc/cloud-storage.env
-fi
+printf 'AWS_REGION=%s\nAWS_S3_BUCKET_NAME=%s\n' "$region" "$bucket" > "$work_dir/app.env"
+install -m 0600 "$work_dir/app.env" /etc/cloud-storage.env
 install -m 0644 "$work_dir/app.jar" "$app_dir/app.jar.new"
 mv -f "$app_dir/app.jar.new" "$app_dir/app.jar"
 umask 022

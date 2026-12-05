@@ -2,15 +2,14 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
-if [[ $# != 3 ]]; then
-  echo "Usage: $0 <region> <stack-name> <environment-file>" >&2
+if [[ $# != 2 ]]; then
+  echo "Usage: $0 <region> <stack-name>" >&2
   exit 2
 fi
 region="$1"
 stack="$2"
-environment_file="$3"
 jar=target/demo-0.0.1-SNAPSHOT.jar
-[[ -s "$jar" && -r "$environment_file" ]]
+[[ -s "$jar" ]]
 
 outputs="$(aws cloudformation describe-stacks --region "$region" --stack-name "$stack" \
   --query 'Stacks[0].Outputs' --output json)"
@@ -43,7 +42,6 @@ cleanup() {
 }
 trap cleanup EXIT
 aws s3 cp "$jar" "$release_uri/app.jar" --region "$region" --only-show-errors
-aws s3 cp "$environment_file" "$release_uri/app.env" --region "$region" --only-show-errors
 aws s3 cp deploy/aws/install.sh "$release_uri/install.sh" --region "$region" --only-show-errors
 
 parameters="$(python3 - "$region" "$bucket" "$public_ip" "$release" <<'PY'
