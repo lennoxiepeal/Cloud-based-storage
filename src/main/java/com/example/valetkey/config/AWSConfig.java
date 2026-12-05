@@ -1,7 +1,6 @@
 package com.example.valetkey.config;
 
 import com.example.valetkey.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -19,10 +18,10 @@ public class AWSConfig {
     @Value("${aws.s3.region:us-east-1}")
     private String region;
 
-    @Value("${aws.s3.access-key}")
+    @Value("${aws.s3.access-key:}")
     private String accessKey;
 
-    @Value("${aws.s3.secret-key}")
+    @Value("${aws.s3.secret-key:}")
     private String secretKey;
 
     @Value("${aws.s3.endpoint:}")
@@ -74,21 +73,8 @@ public class AWSConfig {
     }
 
     @Bean
-    public CommandLineRunner initData(@Autowired UserService userService) {
-        return args -> {
-            // Create demo users for testing
-            userService.createDemoUsers();
-
-            System.out.println("=".repeat(50));
-            System.out.println("Valet Key Demo Application Started");
-            System.out.println("=".repeat(50));
-            System.out.println("Demo users:");
-            System.out.println("- Username: demo, Password: demo123");
-            System.out.println("- Username: admin, Password: admin123");
-            System.out.println("=".repeat(50));
-            System.out.println("Access the application at: http://localhost:8080/");
-            System.out.println("=".repeat(50));
-        };
+    public CommandLineRunner initData(UserService userService) {
+        return args -> userService.createDemoUsers();
     }
 }
 

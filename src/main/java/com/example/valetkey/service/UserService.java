@@ -3,6 +3,7 @@ package com.example.valetkey.service;
 import com.example.valetkey.model.User;
 import com.example.valetkey.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,10 +24,15 @@ public class UserService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Value("${app.demo.user-password:demo123}")
+    private String demoPassword;
+
+    @Value("${app.demo.admin-password:admin123}")
+    private String demoAdminPassword;
 
     public void createDemoUsers() {
-        createDemoUser("demo", "demo123", User.Role.ROLE_USER);
-        createDemoUser("admin", "admin123", User.Role.ROLE_ADMIN);
+        createDemoUser("demo", demoPassword, User.Role.ROLE_USER);
+        createDemoUser("admin", demoAdminPassword, User.Role.ROLE_ADMIN);
     }
 
     private void createDemoUser(String username, String password, User.Role role) {

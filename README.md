@@ -10,14 +10,11 @@ Cloud Based Storage is a cloud-based file storage application built with Spring 
 
 ## Live demo
 
-[Open the temporary demo](https://somewhat-surgeon-steps-inquiry.trycloudflare.com/)
+[Open the live AWS demo](https://56.10.44.200/)
 
-| Account | Username | Password |
-| --- | --- | --- |
-| Demo | `demo` | `demo123` |
-| Admin | `admin` | `admin123` |
+React and Spring Boot run on Amazon EC2 in Singapore. Amazon S3 stores uploads, and encrypted EBS stores the H2 database.
 
-This temporary demo is served from Fedora while its host and Cloudflare tunnel are online.
+Sign in as `demo` with the password provided for grading, or register your own account. The demo account contains three sample files.
 
 ## Run locally with one command
 
@@ -390,6 +387,39 @@ The project includes the following security measures:
 - File upload validation.
 
 ## Deployment
+
+### AWS classroom demo
+
+The AWS deployment serves React and Spring Boot together on EC2, stores the H2 database on encrypted EBS, and stores uploaded file contents in a private Amazon S3 bucket. The browser uses time-limited upload and download URLs. The instance uses its IAM role for S3 access and manages HTTPS with an automatically renewed certificate for its Elastic IP.
+
+From the repository root, build the application and create the CloudFormation stack using an authenticated AWS CLI profile:
+
+~~~bash
+./scripts/prepare-local.sh
+export AWS_PROFILE=cloud-storage-demo
+region=ap-southeast-1
+stack=cloud-storage-demo
+aws cloudformation deploy --region "$region" --stack-name "$stack" \
+  --template-file deploy/aws/infrastructure.yml --capabilities CAPABILITY_IAM \
+  --no-fail-on-empty-changeset
+~~~
+
+Generate separate demo and administrator passwords before the first deployment. Keep the environment file private. The server keeps its existing passwords and data when the application is republished.
+
+~~~bash
+bucket="$(aws cloudformation describe-stacks --region "$region" --stack-name "$stack" \
+  --query "Stacks[0].Outputs[?OutputKey=='FileBucketName'].OutputValue | [0]" --output text)"
+(
+  umask 077
+  set -o noclobber
+  printf 'AWS_REGION=%s\nAWS_S3_BUCKET_NAME=%s\nCLOUD_DEMO_PASSWORD=%s\nCLOUD_ADMIN_PASSWORD=%s\n' \
+    "$region" "$bucket" "$(openssl rand -hex 12)" "$(openssl rand -hex 24)" \
+    > .tools/aws-demo.env
+)
+./deploy/aws/publish.sh "$region" "$stack" .tools/aws-demo.env
+~~~
+
+Open the HTTPS URL printed by the publish script. Sign in with the `demo` or `admin` username and the corresponding password in `.tools/aws-demo.env`. Back up the H2 database before replacing or deleting the EC2 instance. The stack retains the S3 bucket when deleted.
 
 ### Build for production
 
